@@ -1,9 +1,15 @@
 <!-- markdownlint-disable MD041 -->
 
+# Introduction
+
 * [[MillenniumDB|Home]]
 * [[Setup]]
 * [[Models]]
-* GQL
+
+---
+
+# GQL docs
+
   * [[GQL]]
   * [[Property graphs|GQL Property graphs]]
   * [[Concepts|GQL Concepts]]
