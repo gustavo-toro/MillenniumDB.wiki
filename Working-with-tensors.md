@@ -8,11 +8,11 @@ As you may notice this dataset contains tensors by the predicate `ex:embedding` 
 ```
 
 ```sparql
-// MQL
+# MQL
 tensorFloat("[1.0, 1.5, 3.2]")
 ```
 
-You can read further about our tensor implementation at its [documentation](/doc/datatypes/tensor.md).
+You can read further about our tensor implementation at its [documentation](../blob/dev/doc/datatypes/tensor.md).
 
 Using the same database from the previous step, we can operate this tensors with all the arithmetic operations as you would expect from a vectorial engine.
 
@@ -36,7 +36,7 @@ LIMIT 100
 ```
 
 ```plaintext
-// MQL
+# MQL
 LET ?fixedArticle = art101811
 MATCH (?similarArticle :AcademicArticle)
 LET ?distance = COSINE_DISTANCE(?fixedArticle.embedding, ?similarArticle.embedding)
@@ -60,7 +60,7 @@ CREATE HNSW INDEX "my_index" WITH {
 ```
 
 ```plaintext
-// MQL
+# MQL
 CREATE HNSW INDEX "my_index" WITH {
     "property"      = "embedding",
     "dimension"     = 1433,
@@ -115,7 +115,7 @@ WHERE {
 ```
 
 ```plaintext
-// MQL
+# MQL
 LET ?fixedArticle = art101811
 CALL HNSW_TOP_K("my_index", ?fixedArticle.embedding, 100, 1000)
      YIELD ?object AS ?similarArticle, ?distance
@@ -134,4 +134,4 @@ rm -r data/tutorial/rdf/tutorial-db/hnsw_index/my_index
 rm -r data/tutorial/quad_model/tutorial-db/hnsw_index/my_index
 ```
 
-You can read further about the HNSW index at its [documentation](/doc/indexes/hnsw.md). It is recommended to tweak the HNSW construction and querying index arguments given the specific database instance.
+You can read further about the HNSW index at its [documentation](../blob/dev/doc/indexes/hnsw.md). It is recommended to tweak the HNSW construction and querying index arguments given the specific database instance.
