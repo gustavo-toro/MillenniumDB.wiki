@@ -26,11 +26,11 @@ We can import RDF graphs in `.ttl`, `.n3` or `.nt` formats and we support most o
 - Our implementation uses **ECMAScript** regular expressions, not **Perl** regular expressions.
 - The regular path expression `?s :P* ?o` won't return all the nodes in the database that appears as a subject or object in some triple as the standard says. Instead it will only return the nodes that appears as a subject in a triple with predicate `:P`.
 
-This is explained in more detail [here](doc/sparql/sparql_deviations.md).
+This is explained in more detail [here](../blob/dev/doc/sparql/sparql_deviations.md).
 
 ## Property Graph Model
 
-The definition of the graph model and how to create a graph file is explained [here](doc/quad_model/data_model.md). The query language is inspired on Cypher and its defined [here](doc/quad_model/query_language.md).
+The definition of the graph model and how to create a graph file is explained [here](../blob/dev/doc/quad_model/data_model.md). The query language is inspired on Cypher and its defined [here](../dev/main/doc/quad_model/query_language.md).
 
 ## GQL
 
