@@ -1,21 +1,34 @@
 <!-- markdownlint-disable MD041 -->
 
-# Introduction
+## Introduction
 
 * [[MillenniumDB|Home]]
-* [[Setup]]
-* [[Models]]
 
 ---
 
-# GQL docs
+## Getting started
 
-  * [[GQL]]
-  * [[Property graphs|GQL Property graphs]]
-  * [[Concepts|GQL Concepts]]
-  * [[Patterns|GQL Patterns]]
-  * [[Statements|GQL Statements]]
-  * [[Paths|GQL Paths]]
-  * [[Quantified path patterns|GQL Quantified path patterns]]
-  * [[Path pattern prefix|GQL Path pattern prefix]]
-  * [[Types|GQL Types]]
+* [[Creating and running a database]]
+* [[Setup]]
+* [[Docker]]
+* [[Graph Models]]
+
+---
+
+## Tensors
+
+* [[Working with tensors]]
+
+---
+
+## GQL docs
+
+* [[GQL]]
+* [[Property graphs|GQL Property graphs]]
+* [[Concepts|GQL Concepts]]
+* [[Patterns|GQL Patterns]]
+* [[Statements|GQL Statements]]
+* [[Paths|GQL Paths]]
+* [[Quantified path patterns|GQL Quantified path patterns]]
+* [[Path pattern prefix|GQL Path pattern prefix]]
+* [[Types|GQL Types]]
