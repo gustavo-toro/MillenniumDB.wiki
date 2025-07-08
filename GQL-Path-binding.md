@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD033 -->
 # Path binding
 
 The path binding is a list that stores the variables bound to a graph element, like a node or an edge, and their values.
@@ -28,7 +29,7 @@ If we expand the repeated pattern, we have this pattern
 Then, the variables in a path binding will look like this. Each element of this list represents a path step.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/gustavo-toro/MillenniumDB/assets/path_binding.svg" width="500" />
+  <img alt="path_binding" src="https://raw.githubusercontent.com/wiki/gustavo-toro/MillenniumDB/assets/path_binding.svg" width="500" />
 </p>
 
 Here, `n0`, `n1` and `n2` are nodes and `e0` and `e1` are edges in the database.
@@ -38,13 +39,13 @@ Also, path bindings can be concatenated. when concatenating two bindings, the la
 For example, if we concatenate these 2 path bindings
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/gustavo-toro/MillenniumDB/assets/path_binding_concat_a.svg" width="350" />
+  <img alt="path_binding_concat_a" src="https://raw.githubusercontent.com/wiki/gustavo-toro/MillenniumDB/assets/path_binding_concat_a.svg" width="350" />
 </p>
 
 We get a path binding that looks like this.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/gustavo-toro/MillenniumDB/assets/path_binding_concat_b.svg" width="500" />
+  <img alt="path_binding_concat_b" src="https://raw.githubusercontent.com/wiki/gustavo-toro/MillenniumDB/assets/path_binding_concat_b.svg" width="500" />
 </p>
 
 ## Path binding iterator
