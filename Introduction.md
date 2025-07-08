@@ -8,7 +8,7 @@ This representation of data is useful for modeling transfers or paths.
 
 For example, we want to model authors and books using a property graph. Authors and books are represented by nodes. We distinguish them using labels.
 
-![nodes](../assets/nodes.svg)
+![nodes](assets/nodes.svg)
 
 A node can have multiple labels. The information of each node can be stored as properties.
 
