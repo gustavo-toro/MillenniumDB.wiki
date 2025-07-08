@@ -26,3 +26,4 @@
 * [[Quantified path patterns|GQL Quantified path patterns]]
 * [[Path pattern prefix|GQL Path pattern prefix]]
 * [[Types|GQL Types]]
+* [[Path binding|GQL Path binding]]
