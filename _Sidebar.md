@@ -4,22 +4,16 @@
 
 * [[MillenniumDB|Home]]
 
----
-
 ## Getting started
 
-* [[Creating and running a database]]
 * [[Setup]]
 * [[Docker]]
-* [[Graph Models]]
-
----
+* [[Creating and running a database]]
+* [[Database models]]
 
 ## Tensors
 
 * [[Working with tensors]]
-
----
 
 ## GQL docs
 

@@ -2,8 +2,7 @@
 # Project build
 
 MillenniumDB should be able to be built on any x86-64 Linux distribution.
-On windows, Windows Subsystem for Linux (WSL) can be used. MacOS is supported if using a Mac chip.
-For Mac with Intel chips or Windows without WSL, Docker can be used: see [Docker](#docker).
+On windows, Windows Subsystem for Linux (WSL) can be used. MacOS is supported if using a Mac chip. For Mac with Intel chips or Windows without WSL, Docker can be used: see [[Docker]].
 
 ## Install Dependencies
 

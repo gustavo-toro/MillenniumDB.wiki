@@ -1,6 +1,6 @@
 # Creating and running a database
 
-This tutorial assumes that your current working directory is the root of this repostory and you have already built MillenniumDB.
+This tutorial assumes that your current working directory is the root of this repository and you have already built MillenniumDB.
 
 Some steps have different commands for each model and/or environment, so make sure to be consistent.
 
