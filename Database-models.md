@@ -30,7 +30,7 @@ This is explained in more detail [here](../blob/dev/doc/sparql/sparql_deviations
 
 ## Property Graph Model
 
-The definition of the graph model and how to create a graph file is explained [here](../blob/dev/doc/quad_model/data_model.md). The query language is inspired on Cypher and its defined [here](../dev/main/doc/quad_model/query_language.md).
+The definition of the graph model and how to create a graph file is explained [here](../blob/dev/doc/quad_model/data_model.md). The query language is inspired on Cypher and its defined [here](../blob/dev/doc/quad_model/query_language.md).
 
 ## GQL
 
