@@ -134,7 +134,7 @@ FOR elem IN [1, 2, 3]
 RETURN a, elem
 ```
 
-In this example, the variable `e` has a group degree of reference, so `e` can bind to one or more edges (see section [[Types]]). Using a for statement, we get each edge as a different result.
+In this example, the variable `e` has a group degree of reference, so `e` can bind to one or more edges (see section [[Types|GQL Types]]). Using a for statement, we get each edge as a different result.
 
 ```txt
 MATCH ()-[e]->{1,4}()
