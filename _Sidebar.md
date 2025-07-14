@@ -27,3 +27,5 @@
 * [[Path pattern prefix|GQL Path pattern prefix]]
 * [[Types|GQL Types]]
 * [[Path binding|GQL Path binding]]
+* [[Supported features|GQL Supported features]]
+* [[Unsupported features|GQL Unsupported features]]
