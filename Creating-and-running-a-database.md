@@ -14,17 +14,17 @@ Some steps have different commands for each model, so make sure to be consistent
 To create a MillenniumDB database, run this command:
 
 ```bash
-build/Release/bin/mdb import data/tutorial/rdf/cora.ttl data/tutorial/rdf/cora-db
+build/Release/bin/mdb import data/example/rdf/cora/cora.ttl data/dbs/rdf/cora
 ```
 
-This will create the database directory at `data/tutorial/rdf/cora-db` containing all the data from `data/tutorial/rdf/cora.ttl`.
+This will create the database directory at `data/dbs/rdf/cora` containing all the data from `data/example/rdf/cora/cora.ttl`.
 
 ### 2. Start the server
 
 After creating the database, the server can be started with the following command:
 
 ```bash
-build/Release/bin/mdb server data/tutorial/rdf/cora-db
+build/Release/bin/mdb server data/dbs/rdf/cora
 ```
 
 ### 3. Querying
@@ -47,28 +47,28 @@ curl -H "Content-Type:application/sparql-query" -H "Accept:text/csv" \
 You can also run this script to pass a file containing a query.
 
 ```bash
-echo "SELECT * WHERE { ?s ?p ?o .} LIMIT 10" > my_query.rq
-./scrips/query my_query.rq
+echo "SELECT * WHERE { ?s ?p ?o . } LIMIT 10" > my_query.rq
+bash scripts/query my_query.rq
 ```
 
-## MQL Model
+## Quad Model
 
 ### 1. Create database
 
 To create a MillenniumDB database, run this command:
 
 ```bash
-build/Release/bin/mdb import data/tutorial/quad_model/cora.qm data/tutorial/quad_model/cora-db
+build/Release/bin/mdb import data/example/qm/cora/cora.qm data/dbs/qm/cora
 ```
 
-This will create the database directory at `data/tutorial/quad_model/cora-db` containing all the data from `data/tutorial/quad_model/cora.qm`.
+This will create the database directory at `data/dbs/qm/cora` containing all the data from `data/example/qm/cora/cora.qm`.
 
 ### 2. Start the server
 
 After creating the database, the server can be started with the following command:
 
 ```bash
-build/Release/bin/mdb server data/tutorial/quad_model/cora-db
+build/Release/bin/mdb server data/dbs/qm/cora
 ```
 
 ### 3. Querying
@@ -77,7 +77,7 @@ For querying MillenniumDB you have the following alternatives:
 
 - Directly from the web interface at <http://localhost:4321>
 
-- Via HTTP request at <http://localhost:1234>. We offer some helful scripts for querying with HTTP requests at the `scripts/` directory. You can do this using `curl`:
+- Via HTTP request at <http://localhost:1234>. We offer some helpful scripts for querying with HTTP requests at the `scripts/` directory. You can do this using `curl`:
 
 ```bash
 curl -H "Accept:text/csv" \
@@ -92,7 +92,7 @@ You can also run this script to pass a file containing a query.
 
 ```bash
 echo "MATCH (?from)-[?edge :?type]->(?to) RETURN * LIMIT 10" > my_query.rq
-./scrips/query my_query.rq
+bash scripts/query my_query.rq
 ```
 
 ## GQL
@@ -102,7 +102,7 @@ echo "MATCH (?from)-[?edge :?type]->(?to) RETURN * LIMIT 10" > my_query.rq
 To create a database, run this command:
 
 ```bash
-build/Release/bin/mdb import data/examples/gql/posts/posts.gql data/examples/dbs/posts
+build/Release/bin/mdb import data/example/gql/posts/posts.gql data/dbs/gql/posts
 ```
 
 ### 2. Start the server
@@ -110,7 +110,7 @@ build/Release/bin/mdb import data/examples/gql/posts/posts.gql data/examples/dbs
 After creating the database, the server can be started with the following command:
 
 ```bash
-build/Release/bin/mdb server data/examples/dbs/posts
+build/Release/bin/mdb server data/dbs/gql/posts
 ```
 
 ### 3. Querying
@@ -133,5 +133,5 @@ You can also run this script to pass a file containing a query.
 
 ```bash
 echo "MATCH (from)-[edge]->(to) RETURN * LIMIT 10" > my_query.rq
-./scrips/query my_query.rq
+bash scripts/query my_query.rq
 ```

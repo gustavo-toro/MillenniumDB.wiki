@@ -7,9 +7,9 @@
 ## Getting started
 
 * [[Setup]]
-* [[Docker]]
-* [[Creating and running a database]]
 * [[Database models]]
+* [[Creating and running a database]]
+* [[Docker]]
 
 ## Tensors
 
@@ -29,3 +29,12 @@
 * [[Path binding|GQL Path binding]]
 * [[Supported features|GQL Supported features]]
 * [[Unsupported features|GQL Unsupported features]]
+
+## Quad Model / MQL docs
+
+* [[Data Model|Quad Model]]
+* [[Query Language|MQL]]
+
+## RDF docs
+
+* [[SPARQL Implementation Status]]

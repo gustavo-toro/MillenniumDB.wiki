@@ -1,4 +1,3 @@
-
 # Project build
 
 MillenniumDB should be able to be built on any x86-64 Linux distribution.
@@ -14,7 +13,7 @@ MillenniumDB needs the following dependencies:
 - libssl
 - ncursesw and less for the CLI
 - Python >= 3.8 with venv to run tests
-- Boost 1.82
+- Boost 1.82 (see the instructions below to install boost for MillenniumDB)
 
 On current Debian and Ubuntu based distributions they can be installed by running:
 
@@ -33,8 +32,8 @@ brew install cmake ncurses openssl@3 icu4c
 Clone this repository, enter the repository root directory and set `MDB_HOME`:
 
 ```bash
-git clone git@github.com:MillenniumDB/MillenniumDB-Dev.git
-cd MillenniumDB-Dev
+git clone git@github.com:MillenniumDB/MillenniumDB.git
+cd MillenniumDB
 export MDB_HOME=$(pwd)
 ```
 
@@ -60,17 +59,17 @@ rm -r boost_1_82_0.tar.gz boost_1_82_0
 Go back into the repository root directory and configure and build MillenniumDB:
 
 ```bash
-cmake -Bbuild/Release -DCMAKE_BUILD_TYPE=Release && cmake --build build/Release/
+cmake -B build/Release -D CMAKE_BUILD_TYPE=Release && cmake --build build/Release/
 ```
 
 To use multiple cores during compilation (much faster) use the following command and replace `<n>` with the desired number of threads:
 
 ```bash
-cmake -Bbuild/Release -DCMAKE_BUILD_TYPE=Release && cmake --build build/Release/ -j <n>
+cmake -B build/Release -D CMAKE_BUILD_TYPE=Release && cmake --build build/Release/ -j <n>
 ```
 
 If the compilation is successful, then you should be able to run this command to show the help.
 
 ```bash
-./build/Release/bin/mdb help
+build/Release/bin/mdb help
 ```
