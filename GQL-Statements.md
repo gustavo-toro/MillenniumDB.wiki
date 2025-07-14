@@ -54,7 +54,7 @@ For example, in this query we obtain the average age of authors for each locatio
 
 ```txt
 MATCH (a:Author)
-RETURN a.location AS location, AVG(a.age) GROUP BY a.location
+RETURN a.location AS location, AVG(a.age) GROUP BY location
 ```
 
 ## MATCH
@@ -66,7 +66,7 @@ The match statement defines a graph pattern to match. It can also have a where c
 In this query, we declare variables in graph pattern and return them in the return statement.
 
 ```txt
-MATCH (a:Author)-[:IsAuthorOf]->(b:Book)
+MATCH (a:Author)-[:Published]->(b:Book)
 RETURN a, b
 ```
 
@@ -74,14 +74,14 @@ We can also obtain the properties of an element.
 
 ```txt
 MATCH (a:Author)
-RETURN a.name, a.born
+RETURN a.name, a.age
 ```
 
 We can add a where clause in the match statement to filter results.
 
 ```txt
-MATCH (a: Author) WHERE a.born <= 1950
-RETURN a.name, a.born
+MATCH (a: Author) WHERE a.age <= 20
+RETURN a.name, a.age
 ```
 
 ## LET
@@ -100,7 +100,7 @@ RETURN x, y
 We can define variables and use them in the match statement.
 
 ```txt
-LET author_name = "Jane"
+LET author_name = "Jane Doe"
 MATCH (a:Author {name: author_name})
 RETURN a
 ```
@@ -134,10 +134,10 @@ FOR elem IN [1, 2, 3]
 RETURN a, elem
 ```
 
-In this example, the variable `e` has a group degree of reference, so `e` can bind to one or more edges (see section :ref:`section-types`.). Using a for statement, we get each edge as a different result.
+In this example, the variable `e` has a group degree of reference, so `e` can bind to one or more edges (see section [[Types]]). Using a for statement, we get each edge as a different result.
 
 ```txt
-MATCH ()-[e]->+()
+MATCH ()-[e]->{1,4}()
 FOR elem IN e
 RETURN elem
 ```
@@ -152,16 +152,16 @@ In this example, we filter the results where `a` is equal to `b`.
 
 ```txt
 MATCH (a:Author)~(b:Author)
-FILTER a.id <> b.id
+FILTER a <> b
 RETURN a, b
 ```
 
-We can use the let statement define variables and use them in the filter statement.
+We can use the let statement to define variables and use them in the filter statement.
 
 ```txt
 MATCH (b:Book)
-LET bid = b.id
-FILTER bid >= 23
+LET b_rating = b.rating
+FILTER b_rating >= 7
 RETURN b
 ```
 
@@ -187,12 +187,12 @@ ORDER BY a.name DESC
 RETURN a
 ```
 
-If there are null results, we can specify whether they appear first or last using `NULLS FIRST` and `NULLS LAST`.
+If there are null results, we can specify whether they appear first or last using `NULLS FIRST` and `NULLS LAST`. In this example, books don't have the property name, so the result will contain null values.
 
 ```txt
-MATCH (a:Author)
+MATCH (a:Author) | (:Book)
 ORDER BY a.name DESC NULLS LAST
-RETURN a
+RETURN a.name
 ```
 
 ## OFFSET
@@ -209,13 +209,13 @@ OFFSET 3
 RETURN a
 ```
 
-In this query, we skip the 3 oldest authors using the order by statement.
+In this query, we skip the 3 youngest authors using the order by statement.
 
 ```txt
 MATCH (a:Author)
-ORDER BY a.born ASC
+ORDER BY a.age ASC
 SKIP 3
-RETURN a
+RETURN a.name, a.age
 ```
 
 ## LIMIT

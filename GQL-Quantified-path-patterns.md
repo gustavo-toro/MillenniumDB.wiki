@@ -28,23 +28,23 @@ RETURN a
 
 ## Examples
 
-In this example, we search for paths between John and Jane of length between 0 and 4.
+In this example, we search for paths starting with Kirsten of length between 0 and 4.
 
 ```txt
-MATCH p = ({name:"John"})-[:Follows]->{,4}({name:"Jane"})
+MATCH p = ({name:"Kirsten Morgan"})-[:Follows]->{,4}()
 RETURN p
 ```
 
 We can use union operators as well. For example, we use the union to combine the results of directed edges and undirected edges.
 
 ```txt
-MATCH p = ({name:"John"})(->|~){2,5}({name:"Jane"})
+MATCH p = ({name:"Jane Doe"})(->|~){2,5}()
 RETURN p
 ```
 
 ## Unbounded repetition
 
-When using repetition on patterns, the number of results may infinite if the repetition is unbounded. A pattern has unbounded repetition if its quantifier is `*`, `+` or `{n,}`. For example, we search for paths of length at least 1.
+When using repetition on patterns, the number of results may be infinite if the repetition is unbounded. A pattern has unbounded repetition if its quantifier is `*`, `+` or `{n,}`. For example, we search for paths of length at least 1.
 
 ```txt
 MATCH p = ({name:"John"})-[:Follows]->+({name:"Jane"})

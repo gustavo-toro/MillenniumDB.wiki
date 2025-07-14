@@ -41,9 +41,9 @@ GQL allows us to access the elements in the graph, filter and aggregate results.
 For example, a query looks like this.
 
 ```txt
-MATCH (n1:User)-[:posted]->(p:Post)
-WHERE n1.name = "John"
-RETURN n1.name, post.title
+MATCH (n1:Author)-[:Published]->(p:Book)
+WHERE n1.name = "John Doe"
+RETURN n1.name, book.title
 LIMIT 50
 ```
 

@@ -14,7 +14,7 @@ RETURN p
 There are functions that we can use in path variables. For example, `PATH_LENGTH` or `ELEMENTS`.
 
 ```txt
-MATCH p = ({id:13})->({id:15})
+MATCH p = ({name:"John Doe"})->(:Book)
 RETURN PATH_LENGTH(p)
 ```
 
@@ -27,14 +27,14 @@ Paths can have parenthesized subpaths.
 For example, in this query we have the author node and the edge in a parenthesis.
 
 ```txt
-MATCH ((a:Author)-[:IsAuthorOf]->)(:Book)
+MATCH ((a:Author)-[:Published]->)(:Book)
 RETURN a
 ```
 
 Parenthesized path patterns can also contain a where clause.
 
 ```txt
-MATCH ((e:Editor)~(a:Author) WHERE e.born = a.born)->(:Book)
+MATCH ((e:Editor)~(a:Author) WHERE e.age = a.age)->(:Book)
 RETURN a, e
 ```
 

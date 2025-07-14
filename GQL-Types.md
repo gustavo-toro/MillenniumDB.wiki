@@ -26,11 +26,10 @@ Well-defined queries are queries that do not present any inconsistencies regardi
 * In a graph pattern, if more than one path pattern contains the same variable, then the variables are exposed as unconditional singleton.
 * Path variables and subpath variables cannot be quantified.
 
-
 ## Examples
 
 ```txt
-MATCH (a:Person)(-[e:Follows]-> WHERE e.year = 2020)+(b:Person)
+MATCH (a:Reader)(-[e:Follows]-> WHERE e.since = "2021-06-16")+(b)
 RETURN e
 ```
 
@@ -51,7 +50,7 @@ RETURN a
 This query is not well-defined, since it the variable `a` is declared twice with a different type.
 
 ```txt
-MATCH ((:Person)-[b:Follows]->{,2}(:Person) | (:Person)~[b:Knows]~(:Person))
+MATCH ((:Reader)-[b:Follows]->{,2}(:Reader) | (:Author)~[b:Knows]~(:Author))
 RETURN b
 ```
 

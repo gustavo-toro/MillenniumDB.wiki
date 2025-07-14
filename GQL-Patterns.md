@@ -70,10 +70,10 @@ A **label expression** allows us to match elements with a certain label set. For
 For example, we can define a pattern for a relationship between author and book.
 
 ```txt
-(a:Author)-[:IsAuthorOf]->(b:Book)
+(a:Author)-[:Published]->(b:Book)
 ```
 
-In this example, we use the labels `Author` , `IsAuthorOf` and `Book` . As we are interested in the authors and the books they have published, we do not need to specify a variable for the directed edge.
+In this example, we use the labels `Author` , `Published` and `Book` . As we are interested in the authors and the books they have published, we do not need to specify a variable for the directed edge.
 
 Label expressions can be used with the logical operators `&` for conjunction, `|` for disjunction and `!` for negation. This allows to define a pattern like this:
 
@@ -94,13 +94,13 @@ The predicate of the pattern filler can be a where clause or a property specific
 A **property specification** allows us to define the properties of an element pattern. For example, we can define a node named John Doe and declare the variable `a`.
 
 ```txt
-(a {name: "John", lastname: "Doe"})
+(a {name: "Jane Doe", age: 42})
 ```
 
 We can define properties for edges as well.
 
 ```txt
--[e {year: 2010}]->
+-[e {since: "1999-11-16"}]->
 ```
 
 The property specification is useful when we need to define exact values, but it is not enough for when we need a range of values. For more complex conditions, we use the where clause.
@@ -110,7 +110,7 @@ The **where clause** allows us to filter element patterns. We use the keyword `W
 For example, we can define a pattern for authors born between the years 1950 and 1960.
 
 ```txt
-   (a:Author WHERE a.born >= 1950 AND a.born <= 1960)
+(a:Author WHERE a.age >= 65 AND a.age <= 100)
 ```
 
 Notice that we can include the variable declaration, the label expression and the where clause in an element pattern.

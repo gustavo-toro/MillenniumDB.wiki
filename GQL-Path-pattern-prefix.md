@@ -24,20 +24,20 @@ Path mode      | Description
 In this query, we return paths of followers, without any repeated nodes. If this query does not contain the `ACYCLIC` keyword, then it is an invalid query.
 
 ```txt
-MATCH ACYCLIC p = (a)-[:Follows]->*(b)
+MATCH p = ACYCLIC (a)-[:Follows]->*(b)
 RETURN p
 ```
 
 In this query, we return again a path of followers, but selecting all shortest paths for each pair of followers.
 
 ```txt
-MATCH ALL SHORTEST ACYCLIC p = (a)-[:Follows]->*(b)
+MATCH p = ALL SHORTEST ACYCLIC (a)-[:Follows]->*(b)
 RETURN p
 ```
 
 In this query, we return all trails of length 2.
 
 ```txt
-MATCH TRAIL p = ()->{2}()
+MATCH p = TRAIL ()->{2}()
 RETURN p
 ```
